@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Product Preview Card</title>
+</head>
+<body>
+<style>
+  :root {
+  --primary-cyan: #3c8067;
+  --primary-dark-cyan: #1a4031;
+  --neutral-cream: #f2ebe3;
+  --neutral-very-dark-blue: #1c232b;
+  --neutral-dark-grayish-blue: #6c7289;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif; /* Standard font for body */
+  background-color: var(--neutral-cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.product-card {
+  background-color: var(--white);
+  max-width: 600px;
+  display: flex; /* Creates the two-column layout */
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Desktop Layout */
+@media (min-width: 600px) {
+  .product-card {
+    flex-direction: row;
+  }
+  .card-image, .card-content {
+    flex: 1;
+  }
+}
+
+.card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 30px;
+}
+
+.category {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: var(--neutral-dark-grayish-blue);
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif; /* Elegant serif font for heading */
+  color: var(--neutral-very-dark-blue);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: var(--neutral-dark-grayish-blue);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.current-price {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  color: var(--primary-cyan);
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--neutral-dark-grayish-blue);
+}
+
+.add-to-cart {
+  width: 100%;
+  background-color: var(--primary-cyan);
+  color: var(--white);
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Active State / Hover */
+.add-to-cart:hover {
+  background-color: var(--primary-dark-cyan);
+}
+</style>
+  <main>
+    <article class="product-card">
+      <div class="card-image">
+        <picture>
+          <source media="(min-width: 600px)" srcset="image-product-desktop.jpg">
+          <img src="image-product-mobile.jpg" alt="Gabrielle Chanel Perfume bottle surrounded by green leaves">
+        </picture>
+      </div>
+
+      <div class="card-content">
+        <p class="category">Perfume</p>
+        <h1>Gabrielle Essence Eau De Parfum</h1>
+        <p class="description">
+          A floral, solar and voluptuous interpretation composed by Olivier Polge, 
+          Perfumer-Creator for the House of CHANEL.
+        </p>
+
+        <div class="price-container">
+          <span class="current-price">$149.99</span>
+          <span class="old-price">$169.99</span>
+        </div>
+
+        <button class="add-to-cart">
+          <img src="icon-cart.svg" alt="">
+          Add to Cart
+        </button>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>
